@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}EduCloud – Student Result System{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+{#
+  ARCHITECTURE NOTE
+  ─────────────────
+  Jinja2 forbids {% block %} tags inside {% if %} conditional blocks.
+  So base.html provides ONE unconditional {% block body %}.
+  Every child template overrides {% block body %} and renders its own
+  layout (sidebar for admin pages, plain page for public pages).
+  
+  Shared items like the toast container and scripts go AFTER {% block body %}.
+#}
+
+{% block body %}{% endblock %}
+
+<div class="toast-container" id="toast-container"></div>
+
+{# Confirm-delete modal — rendered by admin child templates only via {% block modals %} #}
+{% block modals %}{% endblock %}
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

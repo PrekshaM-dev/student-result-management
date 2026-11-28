@@ -1,0 +1,113 @@
+{% extends 'public_base.html' %}
+{% block title %}Home – EduCloud{% endblock %}
+{% block content %}
+
+<!-- NAVBAR -->
+<nav style="position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(26,35,126,0.95);backdrop-filter:blur(10px);padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between;">
+  <div style="display:flex;align-items:center;gap:10px;color:white;font-weight:700;font-size:18px;">
+    <i class="fas fa-graduation-cap"></i> EduCloud
+  </div>
+  <div style="display:flex;gap:12px;">
+    <a href="/portal" class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);"><i class="fas fa-search"></i> Check Result</a>
+    <a href="/login"  class="btn btn-sm" style="background:white;color:#1a73e8;font-weight:700;"><i class="fas fa-lock"></i> Admin Login</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:120px;">
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-cloud"></i>&nbsp; Cloud Computing Mini Project</div>
+    <h1>Cloud-Based<br>Student Result<br>Management System</h1>
+    <p>A centralized, secure, and real-time platform for managing student examination results — powered by Firebase Cloud and Python Flask.</p>
+    <div class="hero-actions">
+      <a href="/login"  class="btn btn-hero-primary btn-lg"><i class="fas fa-user-shield"></i> Admin Login</a>
+      <a href="/portal" class="btn btn-hero-outline btn-lg"><i class="fas fa-graduation-cap"></i> Check Your Result</a>
+    </div>
+    <div style="margin-top:40px;display:flex;gap:40px;justify-content:center;flex-wrap:wrap;opacity:.8;font-size:14px;">
+      <span><i class="fas fa-users"></i>&nbsp; Student Management</span>
+      <span><i class="fas fa-cloud-upload-alt"></i>&nbsp; Firebase Firestore</span>
+      <span><i class="fas fa-bolt"></i>&nbsp; Real-time Results</span>
+      <span><i class="fas fa-shield-alt"></i>&nbsp; Secure Access</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-header">
+    <h2>Built for Modern Education</h2>
+    <p>Everything you need to manage student results, in one cloud-powered platform.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon blue"><i class="fas fa-database"></i></div>
+      <h3>Cloud Storage</h3>
+      <p>All records stored in Firebase Firestore — Google's globally distributed NoSQL database with automatic scaling and 99.9% uptime.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon green"><i class="fas fa-shield-alt"></i></div>
+      <h3>Secure Admin Access</h3>
+      <p>Role-based authentication ensures only authorized administrators can add, edit, or delete student records and results.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon purple"><i class="fas fa-bolt"></i></div>
+      <h3>Instant Calculations</h3>
+      <p>Automatically computes total marks, percentage, letter grade, and PASS/FAIL status the moment results are entered.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon blue"><i class="fas fa-chart-pie"></i></div>
+      <h3>Smart Dashboard</h3>
+      <p>Visualize key metrics — total students, average percentage, and pass rates — at a glance from the admin dashboard.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon green"><i class="fas fa-mobile-alt"></i></div>
+      <h3>Fully Responsive</h3>
+      <p>Designed to work seamlessly on desktops, tablets, and smartphones — no app installation needed.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon purple"><i class="fas fa-print"></i></div>
+      <h3>Print & Download</h3>
+      <p>Students can print or save their result cards as PDFs with a single click, ready for submission or records.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GRADING SYSTEM -->
+<section style="background:var(--light-grey);padding:60px 24px;">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="section-header" style="margin-bottom:32px;">
+      <h2>Grading System</h2>
+      <p>Automatic grade assignment based on percentage obtained.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;">
+      {% for grade,range,color in [('A+','90–100%','#1565c0'),('A','80–89%','#2e7d32'),('B+','70–79%','#6a1b9a'),('B','60–69%','#e65100'),('C','50–59%','#bf360c'),('Fail','<50%','#c62828')] %}
+      <div style="background:white;border-radius:12px;padding:20px;text-align:center;box-shadow:var(--shadow);">
+        <div style="font-size:28px;font-weight:800;color:{{ color }};">{{ grade }}</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">{{ range }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);">
+      <i class="fas fa-info-circle"></i> Minimum passing mark per subject: <strong>40</strong>. Any subject below 40 results in overall FAIL.
+    </p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,#1a237e,#1976d2);padding:64px 24px;text-align:center;color:white;">
+  <h2 style="font-size:30px;font-weight:800;margin-bottom:12px;">Ready to get started?</h2>
+  <p style="opacity:.85;margin-bottom:32px;font-size:16px;">Manage students and results as an admin, or check your result as a student.</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <a href="/login"  class="btn btn-hero-primary btn-lg" style="background:white;color:#1a73e8;"><i class="fas fa-user-shield"></i> Admin Dashboard</a>
+    <a href="/portal" class="btn btn-hero-outline btn-lg"><i class="fas fa-graduation-cap"></i> Student Portal</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0d1b6e;color:rgba(255,255,255,0.65);text-align:center;padding:28px;font-size:13px;">
+  <p style="font-weight:700;color:white;font-size:15px;"><i class="fas fa-graduation-cap"></i> EduCloud</p>
+  <p style="margin-top:6px;">Cloud-Based Student Result Management System</p>
+  <p style="margin-top:4px;">Cloud Computing Mini Project &nbsp;|&nbsp; Built with Python Flask &amp; Firebase</p>
+  <p style="margin-top:12px;"><a href="/about" style="color:rgba(255,255,255,0.5);">About Project</a>&nbsp; &middot; &nbsp;<a href="/portal" style="color:rgba(255,255,255,0.5);">Result Portal</a>&nbsp; &middot; &nbsp;<a href="/login" style="color:rgba(255,255,255,0.5);">Admin Login</a></p>
+</footer>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends 'admin_base.html' %}
+{% block title %}Results – EduCloud{% endblock %}
+{% block page_title %}Result Management{% endblock %}
+{% block page_subtitle %}Add, view, edit, and delete examination results{% endblock %}
+
+{% block content %}
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div>
+    <h2 style="font-size:20px;font-weight:700;">Examination Results</h2>
+    <p style="font-size:13px;color:var(--text-muted);">Manage and calculate student results</p>
+  </div>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+    <select id="sem-filter" class="form-control" style="width:180px;">
+      <option value="">All Semesters</option>
+      {% for i in range(1,9) %}<option value="{{ i }}">Semester {{ i }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-primary" onclick="openAddResultModal()"><i class="fas fa-plus-circle"></i> Add Result</button>
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="card">
+  <div class="table-container">
+    <table id="results-table">
+      <thead>
+        <tr><th>USN</th><th>Student Name</th><th>Semester</th><th>Percentage</th><th>Grade</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="results-tbody">
+        <tr><td colspan="7"><div class="loading-overlay"><div class="spinner"></div><span>Loading results…</span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- GRADING INFO -->
+<div class="card" style="margin-top:16px;background:var(--light-grey);border:1px solid var(--grey);">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+    <i class="fas fa-info-circle" style="color:var(--primary);font-size:18px;"></i>
+    <h4 style="font-size:14px;font-weight:700;">Grading System</h4>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;">
+    {% for g,r in [('A+','90–100'),('A','80–89'),('B+','70–79'),('B','60–69'),('C','50–59'),('Fail','<50')] %}
+    <span class="badge {{ 'badge-aplus' if g=='A+' else ('badge-a' if g=='A' else ('badge-bplus' if g=='B+' else ('badge-b' if g=='B' else ('badge-c' if g=='C' else 'badge-fail')))) }}" style="font-size:12px;">{{ g }}: {{ r }}%</span>
+    {% endfor %}
+    <span style="color:var(--text-muted);margin-left:4px;"><i class="fas fa-exclamation-triangle" style="color:var(--warning)"></i> Any subject &lt; 40 marks → FAIL</span>
+  </div>
+</div>
+
+<!-- ADD / EDIT RESULT MODAL -->
+<div class="modal-overlay" id="result-modal">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-header">
+      <h3 id="result-modal-title"><i class="fas fa-plus-circle" style="color:var(--primary)"></i> Add Examination Result</h3>
+      <button class="modal-close" onclick="closeModal('result-modal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="result-form" onsubmit="return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Student USN <span class="required">*</span></label>
+            <input type="text" id="r-usn" class="form-control" placeholder="e.g. CS21001" required
+              list="usn-datalist" oninput="this.value=this.value.toUpperCase()">
+            <datalist id="usn-datalist"></datalist>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Semester <span class="required">*</span></label>
+            <select id="r-sem" class="form-control" required>
+              <option value="">Select Semester</option>
+              {% for i in range(1,9) %}<option value="{{ i }}">Semester {{ i }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Subjects & Marks <span class="required">*</span>
+            <span style="font-size:11px;color:var(--text-muted);font-weight:400;"> (Minimum passing: 40 per subject, Max: 100)</span>
+          </label>
+          <div id="subjects-container"></div>
+          <button type="button" class="btn btn-light btn-sm" style="margin-top:8px;" onclick="addSubjectRow()">
+            <i class="fas fa-plus"></i> Add Subject
+          </button>
+        </div>
+
+        <!-- Live Calculation Preview -->
+        <div id="calc-preview" class="calc-preview" style="display:none;">
+          <div><span>Total Marks</span><strong id="preview-total">–</strong></div>
+          <div><span>Percentage</span><strong id="preview-percentage">–</strong></div>
+          <div><span>Grade</span><strong id="preview-grade">–</strong></div>
+          <div><span>Status</span><span id="preview-status" class="badge">–</span></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-light" onclick="closeModal('result-modal')">Cancel</button>
+      <button class="btn btn-primary" id="save-result-btn" onclick="saveResult()">
+        <i class="fas fa-save"></i> Save Result
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Initialize subject rows when page loads
+document.addEventListener('DOMContentLoaded', () => {
+  initSubjectRows('subjects-container');
+});
+</script>
+{% endblock %}
